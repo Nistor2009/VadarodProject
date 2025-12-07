@@ -7,10 +7,12 @@ import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 @Getter
 @Setter
 @NoArgsConstructor
+@ToString
 public class PriceDto {
     private Long id;
     @NotNull(message = "Поле 'Препарат' не заполнено")

@@ -1,6 +1,7 @@
 package com.example.VadarodProject.controller;
 
 import com.example.VadarodProject.dto.DeliveryDto;
+import com.example.VadarodProject.logging.LoggingControllerAnnotation;
 import com.example.VadarodProject.service.DeliveryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -18,12 +19,14 @@ import java.util.Objects;
 public class DeliveryRestController {
     private final DeliveryService deliveryService;
 
+    @LoggingControllerAnnotation
     @GetMapping("/find")
     public ResponseEntity<DeliveryDto> getDeliveryByParam(@RequestParam("id") Long id) {
         DeliveryDto deliveryDto = deliveryService.findById(id);
         return new ResponseEntity<>(deliveryDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @GetMapping("/findAll")
     public ResponseEntity<List<DeliveryDto>> getAllDelivery(
             @RequestParam(defaultValue = "0") int page,
@@ -38,11 +41,13 @@ public class DeliveryRestController {
         return new ResponseEntity<>(deliveryDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/add")
     public DeliveryDto addDelivery(@RequestBody @Validated DeliveryDto deliveryDto) {
         return deliveryService.addDelivery(deliveryDto);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/delete")
     public DeliveryDto deleteDelivery(@RequestBody DeliveryDto deliveryDto) {
         return deliveryService.deleteDelivery(deliveryDto);

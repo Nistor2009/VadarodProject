@@ -1,6 +1,7 @@
 package com.example.VadarodProject.controller;
 
 import com.example.VadarodProject.dto.RecipeDto;
+import com.example.VadarodProject.logging.LoggingControllerAnnotation;
 import com.example.VadarodProject.service.RecipeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -18,12 +19,14 @@ import java.util.Objects;
 public class RecipeRestController {
     private final RecipeService recipeService;
 
+    @LoggingControllerAnnotation
     @GetMapping("/find")
     public ResponseEntity<RecipeDto> getRecipeByParam(@RequestParam("id") Long id) {
         RecipeDto recipeDto = recipeService.findById(id);
         return new ResponseEntity<>(recipeDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @GetMapping("/findAll")
     public ResponseEntity<List<RecipeDto>> getAllRecipe(
             @RequestParam(defaultValue = "0") int page,
@@ -38,11 +41,13 @@ public class RecipeRestController {
         return new ResponseEntity<>(recipeDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/add")
     public RecipeDto addRecipe(@RequestBody @Validated RecipeDto recipeDto) {
         return recipeService.addRecipe(recipeDto);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/delete")
     public RecipeDto deleteRecipe(@RequestBody RecipeDto recipeDto) {
         return recipeService.deleteRecipe(recipeDto);

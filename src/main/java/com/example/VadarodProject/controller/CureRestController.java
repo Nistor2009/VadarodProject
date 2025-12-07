@@ -1,6 +1,7 @@
 package com.example.VadarodProject.controller;
 
 import com.example.VadarodProject.dto.CureDto;
+import com.example.VadarodProject.logging.LoggingControllerAnnotation;
 import com.example.VadarodProject.service.CureService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -18,12 +19,14 @@ import java.util.Objects;
 public class CureRestController {
     private final CureService cureService;
 
+    @LoggingControllerAnnotation
     @GetMapping("/find")
     public ResponseEntity<CureDto> getCureByParam(@RequestParam("id") Long id) {
         CureDto cureDto = cureService.findById(id);
         return new ResponseEntity<>(cureDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @GetMapping("/findAll")
     public ResponseEntity<List<CureDto>> getAllCure(
             @RequestParam(defaultValue = "0") int page,
@@ -38,11 +41,13 @@ public class CureRestController {
         return new ResponseEntity<>(cureDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/add")
     public CureDto addCure(@RequestBody @Validated CureDto cureDto) {
         return cureService.addCure(cureDto);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/delete")
     public CureDto deleteCure(@RequestBody CureDto cureDto) {
         return cureService.deleteCure(cureDto);

@@ -1,6 +1,7 @@
 package com.example.VadarodProject.controller;
 
 import com.example.VadarodProject.dto.PriceDto;
+import com.example.VadarodProject.logging.LoggingControllerAnnotation;
 import com.example.VadarodProject.service.PriceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -18,12 +19,14 @@ import java.util.Objects;
 public class PriceRestController {
     private final PriceService priceService;
 
+    @LoggingControllerAnnotation
     @GetMapping("/find")
     public ResponseEntity<PriceDto> getPriceByParam(@RequestParam("id") Long id) {
         PriceDto priceDto = priceService.findById(id);
         return new ResponseEntity<>(priceDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @GetMapping("/findAll")
     public ResponseEntity<List<PriceDto>> getAllPrice(
             @RequestParam(defaultValue = "0") int page,
@@ -38,11 +41,13 @@ public class PriceRestController {
         return new ResponseEntity<>(priceDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/add")
     public PriceDto addPrice(@RequestBody @Validated PriceDto priceDto) {
         return priceService.addPrice(priceDto);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/delete")
     public PriceDto deletePrice(@RequestBody PriceDto priceDto) {
         return priceService.deletePrice(priceDto);

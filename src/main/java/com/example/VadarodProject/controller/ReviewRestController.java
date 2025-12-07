@@ -1,6 +1,7 @@
 package com.example.VadarodProject.controller;
 
 import com.example.VadarodProject.dto.ReviewDto;
+import com.example.VadarodProject.logging.LoggingControllerAnnotation;
 import com.example.VadarodProject.service.ReviewService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -18,12 +19,14 @@ import java.util.Objects;
 public class ReviewRestController {
     private final ReviewService reviewService;
 
+    @LoggingControllerAnnotation
     @GetMapping("/find")
     public ResponseEntity<ReviewDto> getReviewByParam(@RequestParam("id") Long id) {
         ReviewDto reviewDto = reviewService.findById(id);
         return new ResponseEntity<>(reviewDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @GetMapping("/findAll")
     public ResponseEntity<List<ReviewDto>> getAllReview(
             @RequestParam(defaultValue = "0") int page,
@@ -38,11 +41,13 @@ public class ReviewRestController {
         return new ResponseEntity<>(reviewDto, HttpStatus.OK);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/add")
     public ReviewDto addReview(@RequestBody @Validated ReviewDto reviewDto) {
         return reviewService.addReview(reviewDto);
     }
 
+    @LoggingControllerAnnotation
     @PostMapping("/delete")
     public ReviewDto deleteReview(@RequestBody ReviewDto reviewDto) {
         return reviewService.deleteReview(reviewDto);

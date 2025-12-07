@@ -7,12 +7,14 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
+@ToString
 public class ClientDto {
     @JsonIgnore
     private Long id;
@@ -23,5 +25,6 @@ public class ClientDto {
     private int age;
     @JsonProperty("mobile phone")
     private String phone;
+    @ToString.Exclude
     private List<Recipe> recipe;
 }
