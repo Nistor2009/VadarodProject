@@ -14,5 +14,6 @@ public class CureDto {
     private Long id;
     @NotBlank(message = "Поле 'Наименование' не заполнено")
     private String name;
+
     private boolean isNeedRecipe;
 }

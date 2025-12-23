@@ -1,3 +1,4 @@
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\config\SecurityConfig.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\ClientRestController.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\CureRestController.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\DeliveryManRestController.java
@@ -7,16 +8,19 @@ F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\Pha
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\PriceRestController.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\RecipeRestController.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\ReviewRestController.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\controller\UserRestController.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\ClientDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\ClientRequest.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\CureDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\DeliveryDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\DeliveryManDto.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\ErrorResponse.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\OrderDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\PharmacyDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\PriceDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\RecipeDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\ReviewDto.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\dto\UserDto.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Address.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Client.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Cure.java
@@ -27,6 +31,11 @@ F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Pharmac
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Price.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Recipe.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\Review.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\entity\User.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\exception\AuthentificationPoint.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\exception\HandlerException.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\logging\LoggingAspect.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\logging\LoggingControllerAnnotation.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\ClientMapper.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\CureMapper.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\DeliveryManMapper.java
@@ -36,6 +45,7 @@ F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\Pharmac
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\PriceMapper.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\RecipeMapper.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\ReviewMapper.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\mapper\UserMapper.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\ClientRepository.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\CureRepository.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\DeliveryManRepository.java
@@ -45,6 +55,7 @@ F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\Pha
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\PriceRepository.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\RecipeRepository.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\ReviewRepository.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\repository\UserRepository.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\ClientService.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\CureService.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\DeliveryManService.java
@@ -55,4 +66,6 @@ F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\PriceS
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\RecipeService.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\ReviewService.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\TableService.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\UserDetailService.java
+F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\service\UserService.java
 F:\GitHub\VadarodProject\src\main\java\com\example\VadarodProject\VadarodProjectApplication.java

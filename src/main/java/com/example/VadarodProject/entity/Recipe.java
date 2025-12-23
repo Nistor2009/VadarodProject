@@ -18,6 +18,7 @@ public class Recipe {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "recipeSequence")
     private Long id;
     private String description;
-    @OneToOne
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "cure_id")
     private Cure cure;
 }

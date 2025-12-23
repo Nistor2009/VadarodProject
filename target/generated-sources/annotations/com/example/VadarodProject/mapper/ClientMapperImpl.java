@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-04T21:08:21+0300",
+    date = "2025-12-23T18:46:29+0300",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.1 (Oracle Corporation)"
 )
 @Component
@@ -27,6 +27,7 @@ public class ClientMapperImpl implements ClientMapper {
         clientDto.setId( client.getId() );
         clientDto.setName( client.getName() );
         clientDto.setSurname( client.getSurname() );
+        clientDto.setUser( client.getUser() );
         clientDto.setAge( client.getAge() );
         clientDto.setPhone( client.getPhone() );
         List<Recipe> list = client.getRecipe();
@@ -50,6 +51,7 @@ public class ClientMapperImpl implements ClientMapper {
         client.setSurname( clientDto.getSurname() );
         client.setAge( clientDto.getAge() );
         client.setPhone( clientDto.getPhone() );
+        client.setUser( clientDto.getUser() );
         List<Recipe> list = clientDto.getRecipe();
         if ( list != null ) {
             client.setRecipe( new ArrayList<Recipe>( list ) );
