@@ -1,6 +1,8 @@
 com\example\VadarodProject\config\SecurityConfig.class
 com\example\VadarodProject\repository\UserRepository.class
+com\example\VadarodProject\security\SignService.class
 com\example\VadarodProject\logging\LoggingAspect.class
+com\example\VadarodProject\service\PharmUserDetailService.class
 com\example\VadarodProject\service\DeliveryManService.class
 com\example\VadarodProject\dto\RecipeDto.class
 com\example\VadarodProject\mapper\ClientMapper.class
@@ -30,7 +32,9 @@ com\example\VadarodProject\service\ReviewService.class
 com\example\VadarodProject\dto\ClientRequest.class
 com\example\VadarodProject\controller\PharmacyRestController.class
 com\example\VadarodProject\entity\Delivery.class
+com\example\VadarodProject\security\JwtService.class
 com\example\VadarodProject\entity\Price.class
+com\example\VadarodProject\security\JwtAuthentificationFilter.class
 com\example\VadarodProject\controller\PriceRestController.class
 com\example\VadarodProject\mapper\CureMapperImpl.class
 com\example\VadarodProject\repository\DeliveryRepository.class
@@ -50,6 +54,7 @@ com\example\VadarodProject\dto\OrderDto.class
 com\example\VadarodProject\entity\DeliveryMan.class
 com\example\VadarodProject\controller\OrderRestController.class
 com\example\VadarodProject\entity\Order.class
+com\example\VadarodProject\exception\CustomAccessDeniedHandler.class
 com\example\VadarodProject\controller\ReviewRestController.class
 com\example\VadarodProject\controller\UserRestController.class
 com\example\VadarodProject\dto\ErrorResponse.class
@@ -66,8 +71,8 @@ com\example\VadarodProject\controller\RecipeRestController.class
 com\example\VadarodProject\repository\RecipeRepository.class
 com\example\VadarodProject\dto\ClientDto.class
 com\example\VadarodProject\entity\Client.class
+com\example\VadarodProject\security\JwtController.class
 com\example\VadarodProject\controller\ClientRestController.class
-com\example\VadarodProject\service\UserDetailService.class
 com\example\VadarodProject\service\PriceService.class
 com\example\VadarodProject\dto\ReviewDto.class
 com\example\VadarodProject\mapper\ReviewMapper.class
@@ -75,6 +80,8 @@ com\example\VadarodProject\mapper\OrderMapperImpl.class
 com\example\VadarodProject\exception\HandlerException.class
 com\example\VadarodProject\service\RecipeService.class
 com\example\VadarodProject\mapper\OrderMapper.class
+com\example\VadarodProject\model\AuthentificationRequest.class
+com\example\VadarodProject\model\JwtAuthentificationResponse.class
 com\example\VadarodProject\mapper\DeliveryMapper.class
 com\example\VadarodProject\controller\DeliveryManRestController.class
 com\example\VadarodProject\mapper\PriceMapper.class

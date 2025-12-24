@@ -3,6 +3,7 @@ package com.example.VadarodProject.service;
 import com.example.VadarodProject.dto.UserDto;
 import com.example.VadarodProject.entity.User;
 import com.example.VadarodProject.mapper.UserMapper;
+import com.example.VadarodProject.model.AuthentificationRequest;
 import com.example.VadarodProject.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -68,4 +69,11 @@ public class UserService {
         User user = optionalUser.orElseThrow(() -> new UsernameNotFoundException("User not found"));
         return user;
     }
+
+//    public User addUser(AuthentificationRequest createRequest){
+//        User user = (User) getUserInfo(createRequest.getUsername());
+//        user.setPassword(byCriptPasswordEncoder.encode(user.getPassword()));
+//        user.setRoles(List.of("user"));
+//        return userRepository.save(user);
+//    }
 }

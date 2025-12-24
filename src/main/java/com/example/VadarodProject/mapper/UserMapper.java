@@ -2,6 +2,7 @@ package com.example.VadarodProject.mapper;
 
 import com.example.VadarodProject.dto.UserDto;
 import com.example.VadarodProject.entity.User;
+import com.example.VadarodProject.model.AuthentificationRequest;
 import org.mapstruct.Mapper;
 
 import java.util.List;
@@ -15,4 +16,6 @@ public interface UserMapper {
     List<UserDto> toUserDtoList(List<User> users);
 
     List<User> toUserList(List<UserDto> Dtos);
+
+    UserDto AuthentificationRequestToDto(AuthentificationRequest user);
 }
