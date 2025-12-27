@@ -1,4 +1,4 @@
-package com.example.VadarodProject.security;
+package com.example.VadarodProject.service;
 
 
 import com.example.VadarodProject.entity.User;

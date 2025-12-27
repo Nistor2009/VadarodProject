@@ -1,10 +1,9 @@
-package com.example.VadarodProject.security;
+package com.example.VadarodProject.service;
 
 import com.example.VadarodProject.entity.User;
 import com.example.VadarodProject.mapper.UserMapper;
 import com.example.VadarodProject.model.AuthentificationRequest;
 import com.example.VadarodProject.model.JwtAuthentificationResponse;
-import com.example.VadarodProject.service.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,6 +21,7 @@ public class SignService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final UserDetailsService userDetailService;
+    private final RefreshTokenService refreshTokenService;
 
     private final UserService userService;
 
@@ -38,15 +38,19 @@ public class SignService {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authToken);
         String jwt = jwtService.generateToken(user);
+        String refreshToken = refreshTokenService.generateRefreshToken(user.getUsername());
         JwtAuthentificationResponse jwtAuthentificationResponse = new JwtAuthentificationResponse();
         jwtAuthentificationResponse.setAccessToken(jwt);
+        jwtAuthentificationResponse.setRefreshToken(refreshToken);
         return jwtAuthentificationResponse;
     }
 
     public JwtAuthentificationResponse signUp(AuthentificationRequest createRequest) {
         User user = userMapper.toEntity(userService.addUser(userMapper.AuthentificationRequestToDto(createRequest)));
+        String refreshToken = refreshTokenService.generateRefreshToken(user.getUsername());
         JwtAuthentificationResponse jwtAuthentificationResponse = new JwtAuthentificationResponse();
         jwtAuthentificationResponse.setAccessToken(jwtService.generateToken(user));
+        jwtAuthentificationResponse.setRefreshToken(refreshToken);
         return jwtAuthentificationResponse;
     }
 }

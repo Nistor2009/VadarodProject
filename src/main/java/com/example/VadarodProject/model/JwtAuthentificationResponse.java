@@ -9,4 +9,5 @@ import lombok.Setter;
 @NoArgsConstructor
 public class JwtAuthentificationResponse {
     private String accessToken;
+    private String refreshToken;
 }
