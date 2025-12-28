@@ -23,18 +23,21 @@ public class LoggingAspect {
     }
 
     @Around(value = "controllerLogs()")
-    public void beforeControllerLogs(ProceedingJoinPoint proceedingJoinPoint){
+    public Object beforeControllerLogs(ProceedingJoinPoint proceedingJoinPoint){
         LocalDateTime time = LocalDateTime.now();
+        Object result;
         log.info("Controller begin {}: {}", proceedingJoinPoint.getSignature(), time);
         try {
-            proceedingJoinPoint.proceed();
+            result = proceedingJoinPoint.proceed();
         } catch (Throwable e){
             log.error("Controller error {}: {}", proceedingJoinPoint.getSignature(), e.getMessage());
+            throw new RuntimeException(e);
         }
         log.info("Controller finish {} with args {}. Time begin: {}. Duration: {} mls"
                                             , proceedingJoinPoint.getSignature()
                                             , proceedingJoinPoint.getArgs()
                                             , time, Math.abs(LocalDateTime.now().getNano() - time.getNano())/1000000L)
                                     ;
+        return result;
     }
 }

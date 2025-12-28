@@ -20,6 +20,8 @@ public class Client {
     private String surname;
     private int age;
     private String phone;
+    @OneToOne
+    private User user;
     @OneToMany
     @ToString.Exclude
     private List<Recipe> recipe;

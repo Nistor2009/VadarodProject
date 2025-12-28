@@ -37,6 +37,12 @@ management:
   server:
     port: 8180
 
+jwt:
+  secret-key: dmFkYXJvZFByb2plY3RUZXN0QmxhQmxhQmxhVHVUdVR1    #vadarodProjectTestBlaBlaBlaTuTuTu
+  access-token:
+      lifeTime: 5
+  refresh-token:
+      lifeTime: 10
 
 
 

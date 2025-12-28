@@ -1,6 +1,7 @@
 package com.example.VadarodProject.dto;
 
 import com.example.VadarodProject.entity.Recipe;
+import com.example.VadarodProject.entity.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
@@ -22,6 +23,7 @@ public class ClientDto {
     private String name;
     @NotBlank(message = "Поле 'Фамилия' не заполнено")
     private String surname;
+    private User user;
     private int age;
     @JsonProperty("mobile phone")
     private String phone;

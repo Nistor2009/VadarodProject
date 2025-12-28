@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,20 +21,24 @@ public class PharmacyService {
     private final PharmacyRepository pharmacyRepository;
     private final PharmacyMapper pharmacyMapper;
 
+    @Secured("admin")
     public PharmacyDto addPharmacy(PharmacyDto pharmacy) {
         return pharmacyMapper.toDto(pharmacyRepository.save(pharmacyMapper.toEntity(pharmacy)));
     }
 
+    @Secured("admin")
     public PharmacyDto deletePharmacy(PharmacyDto pharmacy) {
         pharmacyRepository.delete(pharmacyMapper.toEntity(pharmacy));
         return pharmacy;
     }
 
+    @Secured({"admin", "client"})
     public PharmacyDto findById(Long id) {
         Optional<Pharmacy> pharmacy = pharmacyRepository.findById(id);
         return pharmacyMapper.toDto(pharmacy.orElse(new Pharmacy()));
     }
 
+    @Secured({"admin", "client"})
     public List<PharmacyDto> findAll(int page,
                                      int size,
                                      String sort,

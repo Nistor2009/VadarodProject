@@ -43,4 +43,5 @@ public class CureService {
             Page<Cure> pageClient = cureRepository.findAll(pageable);
             return cureMapper.toCureDtoList(pageClient.get().toList());
     }
+
 }
